@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://gutcheckai.io/sitemap.xml
+
+Sitemap: https://mygutcheck.app/sitemap.xml
