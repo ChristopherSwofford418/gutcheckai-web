@@ -1,864 +1,491 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GutCheck AI: AI Gut Health Tracker &amp; Insights App</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071A17">
+  <meta name="description" content="GutCheck AI is a private wellness tracker for recording gut-health observations, noticing your own timeline, and choosing optional AI reflection.">
+  <link rel="canonical" href="https://gutcheckai.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GutCheck AI">
+  <meta property="og:title" content="GutCheck AI — Know your gut, in your own context.">
+  <meta property="og:description" content="A private, calm place to record what you notice and reflect on your own timeline.">
+  <meta property="og:url" content="https://gutcheckai.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GutCheck AI — Know your gut, in your own context.">
+  <meta name="twitter:description" content="Private wellness tracking with optional, permission-based AI reflection.">
+  <title>GutCheck AI — Know your gut, in your own context.</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #0a0f1a;
-      --bg2: #0f1626;
-      --bg3: #141d2e;
-      --primary: #10b981;
-      --primary-dark: #059669;
-      --primary-glow: rgba(16, 185, 129, 0.15);
-      --text: #f0fdf9;
-      --text-muted: #94a3b8;
-      --border: rgba(16, 185, 129, 0.15);
-      --card-bg: rgba(15, 22, 38, 0.8);
+      --ink: #071A17;
+      --ink-soft: #0C2420;
+      --surface: #102522;
+      --surface-raised: #17322D;
+      --surface-soft: #1C3B34;
+      --mint: #83E3B1;
+      --mint-deep: #2E9F72;
+      --apricot: #FFB56B;
+      --lavender: #B5A8FF;
+      --ivory: #F5F7F1;
+      --mist: #B4C4BD;
+      --line: #28443C;
+      --alert: #FF8E82;
+      --display: clamp(3.1rem, 7.5vw, 6.7rem);
+      --h2: clamp(2.25rem, 4.4vw, 4.2rem);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --shadow: 0 28px 80px rgba(0, 0, 0, .34);
+      --ease: cubic-bezier(.23, 1, .32, 1);
     }
 
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.6;
+      margin: 0;
+      color: var(--ivory);
+      background: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
       overflow-x: hidden;
     }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--apricot); outline-offset: 4px; }
 
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 2rem;
-      background: rgba(10, 15, 26, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .nav-logo span { color: var(--primary); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      list-style: none;
-    }
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .btn-nav {
-      background: var(--primary);
-      color: #000;
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 0.5rem 1.25rem;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .btn-nav:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .page-glow { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+    .page-glow::before, .page-glow::after { content: ""; position: absolute; border-radius: 50%; filter: blur(1px); opacity: .9; }
+    .page-glow::before { width: 70vw; height: 70vw; right: -35vw; top: -24vw; background: radial-gradient(circle, rgba(131,227,177,.12) 0, rgba(131,227,177,0) 68%); }
+    .page-glow::after { width: 52vw; height: 52vw; left: -24vw; top: 43rem; background: radial-gradient(circle, rgba(181,168,255,.09) 0, rgba(181,168,255,0) 70%); }
 
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-    }
+    .shell { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--mint); font-size: .72rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .display { font-size: var(--display); letter-spacing: -.065em; line-height: .94; margin: 0; max-width: 13ch; }
+    .section-title { color: var(--ivory); font-size: var(--h2); letter-spacing: -.053em; line-height: .98; margin: .7rem 0 1rem; max-width: 14ch; }
+    .body-copy { color: var(--mist); font-size: 1.05rem; line-height: 1.68; max-width: 54ch; }
+    .button { align-items: center; border-radius: 999px; display: inline-flex; font-size: .95rem; font-weight: 800; gap: .62rem; justify-content: center; min-height: 52px; padding: .85rem 1.25rem; text-decoration: none; transition: transform 160ms var(--ease), background 160ms var(--ease), box-shadow 160ms var(--ease); }
+    .button:active { transform: scale(.97); }
+    .button-primary { background: var(--mint); color: var(--ink); box-shadow: 0 14px 42px rgba(131,227,177,.17); }
+    .button-primary:hover { background: #a2efc7; box-shadow: 0 18px 50px rgba(131,227,177,.28); transform: translateY(-2px); }
+    .button-quiet { border: 1px solid var(--line); color: var(--ivory); background: rgba(16,37,34,.64); }
+    .button-quiet:hover { border-color: var(--mint); background: var(--surface-raised); }
+    .arrow { font-size: 1.25rem; line-height: .8; }
 
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8rem 2rem 5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -20%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 800px;
-      background: radial-gradient(circle, rgba(16,185,129,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-inner {
-      max-width: 1100px;
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
+    .site-header { align-items: center; display: flex; height: 88px; justify-content: space-between; position: relative; z-index: 10; }
+    .brand { align-items: center; display: inline-flex; font-size: 1.1rem; font-weight: 900; gap: .65rem; letter-spacing: -.035em; text-decoration: none; }
+    .brand-mark { background: var(--mint); border-radius: 999px; display: inline-block; height: 32px; overflow: hidden; position: relative; width: 32px; }
+    .brand-mark::before { background: var(--ink); border-radius: 50% 60% 50% 60%; content: ""; height: 16px; left: 9px; position: absolute; top: 9px; transform: rotate(33deg); width: 10px; }
+    .brand-mark::after { background: var(--ivory); border-radius: 100%; content: ""; height: 5px; position: absolute; right: 7px; top: 6px; transform: rotate(-24deg); width: 10px; }
+    .brand-word-accent { color: var(--mint); }
+    .desktop-nav { align-items: center; display: flex; gap: 1.75rem; }
+    .desktop-nav > a:not(.button) { color: var(--mist); font-size: .86rem; font-weight: 700; text-decoration: none; transition: color 160ms var(--ease); }
+    .desktop-nav > a:not(.button):hover { color: var(--ivory); }
+    .menu-toggle { display: none; background: transparent; border: 1px solid var(--line); border-radius: 10px; color: var(--ivory); font: inherit; min-height: 40px; padding: .45rem .75rem; }
+
+    .hero { min-height: min(810px, calc(100vh - 88px)); padding: 4.5rem 0 6.5rem; position: relative; }
+    .hero-grid { align-items: center; display: grid; gap: clamp(3rem, 6vw, 7.5rem); grid-template-columns: minmax(0, .98fr) minmax(340px, .76fr); }
+    .hero-kicker { align-items: center; color: var(--mist); display: flex; font-size: .8rem; font-weight: 700; gap: .65rem; letter-spacing: .08em; margin-bottom: 1.65rem; text-transform: uppercase; }
+    .hero-kicker::before { background: var(--mint); border-radius: 50%; content: ""; height: 8px; width: 8px; box-shadow: 0 0 0 5px rgba(131,227,177,.1); }
+    .hero .display em { color: var(--mint); font-style: normal; }
+    .hero-copy { font-size: 1.15rem; margin: 1.6rem 0 2rem; max-width: 47ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .micro-copy { color: var(--mist); font-size: .78rem; line-height: 1.45; margin: 1.15rem 0 0; max-width: 47ch; }
+    .micro-copy strong { color: var(--ivory); }
+
+    .phone-stage { min-height: 570px; position: relative; display: grid; place-items: center; }
+    .orb { border: 1px solid rgba(181,168,255,.22); border-radius: 50%; height: 460px; position: absolute; width: 460px; }
+    .orb::before, .orb::after { border: 1px solid rgba(131,227,177,.13); border-radius: 50%; content: ""; position: absolute; }
+    .orb::before { inset: 46px; }
+    .orb::after { inset: 94px; }
+    .phone { background: linear-gradient(152deg, #1B3731 0%, #0A1D1A 53%, #071A17 100%); border: 7px solid #28443C; border-radius: 46px; box-shadow: 0 38px 100px rgba(0,0,0,.53), 0 0 0 1px rgba(245,247,241,.12) inset; min-height: 530px; overflow: hidden; padding: 17px 15px 16px; position: relative; transform: rotate(4deg); width: 284px; z-index: 2; }
+    .phone::before { background: #071A17; border-radius: 0 0 18px 18px; content: ""; height: 24px; left: 50%; position: absolute; top: 0; transform: translateX(-50%); width: 102px; }
+    .phone-topline { align-items: center; display: flex; font-size: .57rem; font-weight: 800; justify-content: space-between; letter-spacing: .04em; padding: 6px 8px 21px; }
+    .phone-brand { color: var(--mint); }
+    .phone-meta { color: var(--mist); }
+    .phone-section { color: var(--mist); font-size: .58rem; font-weight: 800; letter-spacing: .12em; padding: 0 8px; text-transform: uppercase; }
+    .phone-title { color: var(--ivory); font-size: 1.47rem; font-weight: 850; letter-spacing: -.055em; line-height: 1; padding: 7px 8px 17px; }
+    .phone-card { background: rgba(23,50,45,.82); border: 1px solid rgba(131,227,177,.18); border-radius: 18px; margin: 0 2px 11px; padding: 13px; }
+    .phone-card-top { align-items: center; display: flex; justify-content: space-between; }
+    .phone-card-label { color: var(--mist); font-size: .59rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .phone-chip { background: rgba(131,227,177,.13); border-radius: 999px; color: var(--mint); font-size: .54rem; font-weight: 850; padding: 4px 7px; }
+    .phone-card-title { color: var(--ivory); font-size: .81rem; font-weight: 850; line-height: 1.25; margin-top: 9px; }
+    .phone-card-copy { color: var(--mist); font-size: .65rem; line-height: 1.45; margin: 5px 0 12px; }
+    .phone-action { background: var(--mint); border-radius: 10px; color: var(--ink); display: block; font-size: .65rem; font-weight: 900; padding: 9px 10px; text-align: center; }
+    .phone-row { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin: 0 2px; }
+    .phone-mini { background: rgba(23,50,45,.65); border: 1px solid rgba(40,68,60,.9); border-radius: 15px; min-height: 75px; padding: 10px; }
+    .phone-mini-number { color: var(--apricot); font-size: 1.25rem; font-weight: 900; letter-spacing: -.06em; }
+    .phone-mini-text { color: var(--mist); font-size: .56rem; font-weight: 750; line-height: 1.25; margin-top: 3px; text-transform: uppercase; }
+    .phone-tabbar { align-items: center; border-top: 1px solid rgba(40,68,60,.9); bottom: 15px; display: flex; font-size: .51rem; justify-content: space-around; left: 15px; padding-top: 11px; position: absolute; right: 15px; }
+    .phone-tab { color: var(--mist); text-align: center; }
+    .phone-tab.active { color: var(--mint); font-weight: 900; }
+    .floating-note { background: rgba(16,37,34,.92); border: 1px solid rgba(181,168,255,.45); border-radius: 16px; box-shadow: var(--shadow); color: var(--ivory); font-size: .74rem; font-weight: 750; line-height: 1.35; padding: 13px 15px; position: absolute; right: -1.8rem; top: 5.7rem; transform: rotate(-6deg); width: 170px; z-index: 3; }
+    .floating-note span { color: var(--lavender); display: block; font-size: .6rem; font-weight: 850; letter-spacing: .1em; margin-bottom: 5px; text-transform: uppercase; }
+
+    .trust-strip { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); margin: 0; padding: 1.35rem 0; }
+    .trust-strip .shell { align-items: center; display: grid; gap: 1rem 3rem; grid-template-columns: .8fr 1fr 1fr 1fr; }
+    .trust-intro { color: var(--mist); font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .11em; }
+    .trust-item { align-items: center; color: var(--ivory); display: flex; font-size: .84rem; font-weight: 750; gap: .55rem; }
+    .trust-dot { background: var(--mint); border-radius: 50%; height: 7px; width: 7px; }
+
+    .section { padding: 8.25rem 0; position: relative; }
+    .section-muted { background: rgba(16,37,34,.45); border-block: 1px solid rgba(40,68,60,.82); }
+    .section-header { align-items: end; display: flex; gap: 2rem; justify-content: space-between; margin-bottom: 3.5rem; }
+    .section-header .body-copy { margin-bottom: .25rem; }
+
+    .rhythm-layout { align-items: center; display: grid; gap: clamp(3rem, 8vw, 8rem); grid-template-columns: .8fr 1fr; }
+    .rhythm-visual { background: linear-gradient(150deg, rgba(181,168,255,.17), rgba(16,37,34,.35) 45%, rgba(131,227,177,.12)); border: 1px solid rgba(181,168,255,.3); border-radius: var(--radius-lg); min-height: 470px; overflow: hidden; padding: 2rem; position: relative; }
+    .rhythm-visual::after { background: linear-gradient(90deg, rgba(245,247,241,.08) 1px, transparent 1px), linear-gradient(rgba(245,247,241,.08) 1px, transparent 1px); background-size: 33px 33px; content: ""; inset: 0; mask-image: linear-gradient(to bottom, black, transparent); opacity: .35; position: absolute; }
+    .timeline-label { color: var(--lavender); font-size: .68rem; font-weight: 850; letter-spacing: .11em; position: relative; text-transform: uppercase; z-index: 1; }
+    .timeline-title { color: var(--ivory); font-size: 1.65rem; font-weight: 850; letter-spacing: -.055em; line-height: 1.08; margin-top: .55rem; max-width: 13ch; position: relative; z-index: 1; }
+    .timeline-lane { bottom: 50px; display: grid; gap: 15px; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; left: 2rem; position: absolute; right: 2rem; z-index: 1; }
+    .lane-day { background: rgba(7,26,23,.76); border: 1px solid rgba(245,247,241,.11); border-radius: 14px; min-height: 154px; padding: 12px 9px; }
+    .lane-day:nth-child(2), .lane-day:nth-child(4) { transform: translateY(-22px); }
+    .lane-day:nth-child(3) { transform: translateY(8px); }
+    .lane-date { color: var(--mist); font-size: .55rem; font-weight: 800; text-transform: uppercase; }
+    .lane-shape { border-radius: 999px; height: 10px; margin-top: 26px; }
+    .lane-shape.mint { background: var(--mint); width: 72%; }
+    .lane-shape.apricot { background: var(--apricot); width: 47%; }
+    .lane-shape.lavender { background: var(--lavender); width: 83%; }
+    .lane-note { color: var(--ivory); font-size: .59rem; font-weight: 800; line-height: 1.25; margin-top: 11px; }
+    .lane-detail { color: var(--mist); font-size: .51rem; line-height: 1.25; margin-top: 5px; }
+    .rhythm-points { display: grid; gap: 0; margin-top: 2rem; }
+    .rhythm-point { border-top: 1px solid var(--line); display: grid; gap: 1rem; grid-template-columns: 46px 1fr; padding: 1.3rem 0; }
+    .rhythm-point:last-child { border-bottom: 1px solid var(--line); }
+    .point-number { color: var(--mint); font-size: .75rem; font-weight: 900; letter-spacing: .08em; padding-top: .35rem; }
+    .point-title { color: var(--ivory); font-size: 1.08rem; font-weight: 850; }
+    .point-copy { color: var(--mist); font-size: .9rem; line-height: 1.58; margin: .25rem 0 0; max-width: 48ch; }
+
+    .steps { display: grid; gap: 1.1rem; grid-template-columns: repeat(3, 1fr); }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); min-height: 292px; overflow: hidden; padding: 1.7rem; position: relative; }
+    .step:hover { border-color: rgba(131,227,177,.55); transform: translateY(-3px); transition: transform 180ms var(--ease), border-color 180ms var(--ease); }
+    .step-number { color: var(--mint); font-size: .72rem; font-weight: 900; letter-spacing: .12em; }
+    .step h3 { color: var(--ivory); font-size: 1.5rem; letter-spacing: -.045em; line-height: 1.02; margin: 2.4rem 0 .7rem; max-width: 11ch; }
+    .step p { color: var(--mist); font-size: .9rem; line-height: 1.6; margin: 0; max-width: 31ch; }
+    .step-art { bottom: -13px; opacity: .86; position: absolute; right: -13px; }
+    .art-orbit { border: 1px solid rgba(131,227,177,.35); border-radius: 50%; height: 126px; position: relative; width: 126px; }
+    .art-orbit::before { background: var(--mint); border-radius: 50%; content: ""; height: 16px; left: 22px; position: absolute; top: 27px; width: 16px; }
+    .art-orbit::after { border: 4px solid var(--lavender); border-radius: 50%; content: ""; height: 31px; position: absolute; right: 20px; top: 47px; width: 31px; }
+    .art-cards { display: grid; gap: 8px; transform: rotate(-11deg); width: 118px; }
+    .art-card { background: var(--surface-soft); border: 1px solid rgba(181,168,255,.35); border-radius: 11px; height: 37px; }
+    .art-card:nth-child(2) { margin-left: 20px; width: 105px; }
+    .art-lock { background: rgba(131,227,177,.13); border: 1px solid var(--mint); border-radius: 20px 20px 13px 13px; height: 83px; margin: 26px; position: relative; width: 75px; }
+    .art-lock::before { border: 8px solid var(--mint); border-bottom: 0; border-radius: 22px 22px 0 0; content: ""; height: 48px; left: 14px; position: absolute; top: -43px; width: 31px; }
+    .art-lock::after { background: var(--mint); border-radius: 50%; content: ""; height: 10px; left: 33px; position: absolute; top: 31px; width: 10px; }
+
+    .pro-layout { align-items: center; display: grid; gap: clamp(3rem, 8vw, 7rem); grid-template-columns: 1.02fr .98fr; }
+    .pro-panel { background: linear-gradient(140deg, #1b2732 0%, #16222f 43%, #102522 100%); border: 1px solid rgba(181,168,255,.45); border-radius: 30px; box-shadow: var(--shadow); min-height: 490px; overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem); position: relative; }
+    .pro-panel::before { background: radial-gradient(circle, rgba(181,168,255,.35), transparent 64%); content: ""; height: 430px; position: absolute; right: -165px; top: -150px; width: 430px; }
+    .pro-label { align-items: center; background: rgba(181,168,255,.14); border: 1px solid rgba(181,168,255,.4); border-radius: 999px; color: var(--lavender); display: inline-flex; font-size: .67rem; font-weight: 900; gap: .5rem; letter-spacing: .11em; padding: .4rem .65rem; position: relative; text-transform: uppercase; z-index: 1; }
+    .pro-label i { background: var(--lavender); border-radius: 50%; height: 6px; width: 6px; }
+    .pro-panel h3 { color: var(--ivory); font-size: clamp(2.25rem, 4vw, 3.8rem); letter-spacing: -.06em; line-height: .98; margin: 1.4rem 0 1.1rem; max-width: 9ch; position: relative; z-index: 1; }
+    .pro-panel p { color: var(--mist); font-size: 1rem; line-height: 1.63; max-width: 40ch; position: relative; z-index: 1; }
+    .pro-list { display: grid; gap: 10px; margin: 2rem 0 0; position: relative; z-index: 1; }
+    .pro-list-item { align-items: center; background: rgba(7,26,23,.36); border: 1px solid rgba(245,247,241,.1); border-radius: 13px; color: var(--ivory); display: flex; font-size: .85rem; font-weight: 750; gap: .65rem; padding: .72rem .8rem; }
+    .pro-list-item::before { color: var(--mint); content: "✓"; font-weight: 950; }
+    .pro-ghost { bottom: -75px; color: rgba(181,168,255,.13); font-size: 13rem; font-weight: 900; letter-spacing: -.12em; line-height: 1; position: absolute; right: -11px; }
+    .pro-aside { display: grid; gap: 1rem; }
+    .aside-card { border-top: 1px solid var(--line); padding: 1.15rem 0; }
+    .aside-card:last-child { border-bottom: 1px solid var(--line); }
+    .aside-card-title { color: var(--ivory); font-size: 1.05rem; font-weight: 850; }
+    .aside-card-copy { color: var(--mist); font-size: .91rem; line-height: 1.6; margin-top: .35rem; }
+    .aside-card-copy b { color: var(--ivory); }
+
+    .privacy-grid { display: grid; gap: 1.1rem; grid-template-columns: 1.1fr .9fr; }
+    .privacy-main { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.6rem, 4vw, 3rem); }
+    .privacy-main h3 { color: var(--ivory); font-size: clamp(1.8rem, 3vw, 2.7rem); letter-spacing: -.05em; line-height: 1.02; margin: .7rem 0 1rem; max-width: 14ch; }
+    .privacy-main p { color: var(--mist); font-size: .98rem; line-height: 1.65; max-width: 52ch; }
+    .privacy-main .button { margin-top: 1.4rem; }
+    .privacy-stack { display: grid; gap: 1.1rem; }
+    .privacy-tile { border: 1px solid var(--line); border-radius: var(--radius-lg); min-height: 190px; padding: 1.55rem; }
+    .privacy-tile:nth-child(1) { background: linear-gradient(140deg, rgba(131,227,177,.13), rgba(16,37,34,.8)); }
+    .privacy-tile:nth-child(2) { background: linear-gradient(140deg, rgba(255,181,107,.12), rgba(16,37,34,.8)); }
+    .privacy-tile-kicker { color: var(--mint); font-size: .68rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .privacy-tile:nth-child(2) .privacy-tile-kicker { color: var(--apricot); }
+    .privacy-tile h4 { color: var(--ivory); font-size: 1.22rem; letter-spacing: -.035em; margin: .7rem 0 .35rem; }
+    .privacy-tile p { color: var(--mist); font-size: .86rem; line-height: 1.55; margin: 0; }
+
+    .faq-layout { display: grid; gap: clamp(2rem, 6vw, 7rem); grid-template-columns: .72fr 1.28fr; }
+    .faq-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); padding: 1.05rem 0; }
+    summary { color: var(--ivory); cursor: pointer; font-size: 1.03rem; font-weight: 800; list-style: none; padding-right: 2rem; position: relative; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { color: var(--mint); content: "+"; font-size: 1.4rem; font-weight: 500; position: absolute; right: 0; top: -.25rem; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--mist); font-size: .91rem; line-height: 1.64; margin: .8rem 2rem .2rem 0; }
+
+    .download { padding: 2.5rem 0 6.4rem; }
+    .download-card { background: linear-gradient(135deg, #19382f 0%, #102522 48%, #161e37 100%); border: 1px solid rgba(131,227,177,.43); border-radius: 32px; overflow: hidden; padding: clamp(2rem, 5vw, 4.5rem); position: relative; }
+    .download-card::after { background: radial-gradient(circle, rgba(131,227,177,.31), transparent 63%); content: ""; height: 520px; position: absolute; right: -130px; top: -240px; width: 520px; }
+    .download-content { position: relative; z-index: 1; }
+    .download-card h2 { color: var(--ivory); font-size: clamp(2.35rem, 5.4vw, 5rem); letter-spacing: -.065em; line-height: .94; margin: .7rem 0 1rem; max-width: 10ch; }
+    .download-card p { color: var(--mist); font-size: 1rem; line-height: 1.65; max-width: 46ch; }
+    .download-actions { align-items: center; display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.8rem; }
+    .app-store-badge { align-items: center; background: var(--ivory); border-radius: 12px; color: var(--ink); display: inline-flex; font-weight: 900; gap: .65rem; min-height: 54px; padding: .63rem 1rem; text-decoration: none; transition: transform 160ms var(--ease), background 160ms var(--ease); }
+    .app-store-badge:hover { background: #fff; transform: translateY(-2px); }
+    .apple { font-size: 1.58rem; line-height: 1; }
+    .store-small { display: block; font-size: .58rem; font-weight: 750; letter-spacing: .03em; }
+    .store-large { display: block; font-size: 1rem; letter-spacing: -.025em; margin-top: -1px; }
+    .download-note { color: var(--mist); font-size: .77rem; max-width: 34ch; }
+
+    footer { border-top: 1px solid var(--line); padding: 2rem 0 2.8rem; }
+    .footer-row { align-items: center; display: flex; gap: 1rem 2rem; justify-content: space-between; }
+    .footer-copy { color: var(--mist); font-size: .77rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: .9rem 1.35rem; }
+    .footer-links a { color: var(--mist); font-size: .77rem; font-weight: 700; text-decoration: none; }
+    .footer-links a:hover { color: var(--mint); }
+
     @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; text-align: center; }
-      .hero-ctas { justify-content: center; }
+      .hero-grid, .rhythm-layout, .pro-layout, .faq-layout { grid-template-columns: 1fr; }
+      .hero { padding-top: 3.5rem; }
+      .hero-copy { max-width: 55ch; }
+      .phone-stage { margin-top: 1rem; min-height: 540px; }
+      .section-header { align-items: start; flex-direction: column; gap: 1rem; }
+      .section-header .body-copy { margin: 0; }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .trust-strip .shell { grid-template-columns: 1fr 1fr; }
+      .trust-intro { grid-column: 1 / -1; }
+      .privacy-grid { grid-template-columns: 1fr; }
+      .faq-layout { gap: 2.4rem; }
     }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--primary-glow);
-      border: 1px solid var(--border);
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.35rem 0.9rem;
-      border-radius: 100px;
-      margin-bottom: 1.5rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    @media (max-width: 700px) {
+      .shell { width: min(100% - 32px, 1200px); }
+      .site-header { height: 76px; }
+      .desktop-nav { background: rgba(7,26,23,.98); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); display: none; flex-direction: column; left: 0; padding: 1rem; position: absolute; right: 0; top: 66px; align-items: stretch; gap: .4rem; }
+      .desktop-nav.open { display: flex; }
+      .desktop-nav > a:not(.button) { border-radius: 10px; padding: .75rem; }
+      .desktop-nav .button { margin-top: .3rem; }
+      .menu-toggle { display: block; }
+      .hero { min-height: unset; padding: 3.2rem 0 5rem; }
+      .display { max-width: 11ch; }
+      .phone-stage { min-height: 505px; transform: scale(.91); margin: -1.2rem -2rem -1.8rem; }
+      .floating-note { right: 0; }
+      .trust-strip .shell { gap: .85rem 1rem; }
+      .trust-item { font-size: .76rem; }
+      .section { padding: 5.6rem 0; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: 245px; }
+      .pro-panel { min-height: 450px; }
+      .timeline-lane { gap: 8px; left: 1rem; right: 1rem; }
+      .lane-day { border-radius: 11px; min-height: 136px; padding: 9px 6px; }
+      .lane-note { font-size: .5rem; }
+      .lane-detail { display: none; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
     }
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.25rem;
+    @media (max-width: 420px) {
+      .hero-actions .button { width: 100%; }
+      .phone-stage { transform: scale(.82); margin: -2.9rem -3rem -3rem; }
+      .trust-strip .shell { grid-template-columns: 1fr; }
+      .trust-intro { grid-column: auto; }
+      .timeline-title { max-width: 10ch; }
     }
-    .hero h1 em { font-style: normal; color: var(--primary); }
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 480px;
-      margin-bottom: 2rem;
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(18px); transition: opacity 560ms var(--ease), transform 560ms var(--ease); }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
     }
-    .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--primary);
-      color: #000;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 0.85rem 1.75rem;
-      border-radius: 10px;
-      text-decoration: none;
-      transition: all 0.2s;
-      box-shadow: 0 0 20px rgba(16,185,129,0.25);
-    }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 0 30px rgba(16,185,129,0.4);
-    }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: transparent;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.85rem 1.75rem;
-      border-radius: 10px;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      transition: all 0.2s;
-    }
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-2px);
-    }
-
-    /* MOCKUP */
-    .hero-mockup {
-      display: flex;
-      justify-content: center;
-    }
-    .phone-mockup {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 1.5rem;
-      width: 260px;
-      box-shadow: 0 0 60px rgba(16,185,129,0.15), 0 40px 80px rgba(0,0,0,0.4);
-    }
-    .mockup-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-    .mockup-title { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
-    .mockup-date { font-size: 0.7rem; color: var(--text-muted); }
-    .score-ring {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 1rem 0;
-    }
-    .score-circle {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: conic-gradient(var(--primary) 0% 82%, rgba(16,185,129,0.1) 82% 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .score-circle::before {
-      content: '';
-      position: absolute;
-      width: 85px;
-      height: 85px;
-      border-radius: 50%;
-      background: var(--bg3);
-    }
-    .score-inner {
-      position: relative;
-      text-align: center;
-    }
-    .score-num {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1;
-    }
-    .score-denom { font-size: 0.65rem; color: var(--text-muted); }
-    .score-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; }
-    .mockup-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
-    .mockup-stat {
-      background: var(--bg2);
-      border-radius: 10px;
-      padding: 0.6rem;
-      text-align: center;
-    }
-    .mockup-stat-val { font-size: 0.9rem; font-weight: 700; color: var(--primary); }
-    .mockup-stat-label { font-size: 0.65rem; color: var(--text-muted); }
-    .mockup-bar-section { margin-top: 1rem; }
-    .mockup-bar-label { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.3rem; display: flex; justify-content: space-between; }
-    .mockup-bar-track {
-      background: rgba(16,185,129,0.1);
-      border-radius: 100px;
-      height: 6px;
-      overflow: hidden;
-      margin-bottom: 0.5rem;
-    }
-    .mockup-bar-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 100px;
-    }
-
-    /* SOCIAL PROOF */
-    .social-proof {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 2rem;
-    }
-    .social-proof-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-    .proof-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
-    .proof-divider {
-      width: 1px;
-      height: 40px;
-      background: var(--border);
-    }
-    .proof-stat { text-align: center; }
-    .proof-stat-val {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--primary);
-      display: block;
-    }
-    .proof-stat-label { font-size: 0.8rem; color: var(--text-muted); }
-    @media (max-width: 600px) { .proof-divider { display: none; } }
-
-    /* SECTIONS */
-    section { padding: 6rem 2rem; }
-    .section-inner { max-width: 1100px; margin: 0 auto; }
-    .section-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.75rem;
-    }
-    .section-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-    }
-    .section-sub {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 540px;
-      margin-bottom: 3.5rem;
-    }
-
-    /* FEATURES */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
-    .feature-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.75rem;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-    .feature-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary);
-      box-shadow: 0 0 30px rgba(16,185,129,0.1);
-    }
-    .feature-icon {
-      font-size: 1.75rem;
-      margin-bottom: 1rem;
-      display: block;
-    }
-    .feature-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-    .feature-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* HOW IT WORKS */
-    .how-bg { background: var(--bg2); }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
-    }
-    .step {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-      position: relative;
-    }
-    .step-num {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--primary-glow);
-      border: 1px solid var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--primary);
-      flex-shrink: 0;
-    }
-    .step-title { font-size: 1.1rem; font-weight: 700; }
-    .step-desc { font-size: 0.9rem; color: var(--text-muted); }
-
-    /* PRICING */
-    .pricing-card {
-      max-width: 420px;
-      margin: 0 auto;
-      background: var(--card-bg);
-      border: 1px solid var(--primary);
-      border-radius: 20px;
-      padding: 2.5rem;
-      text-align: center;
-      box-shadow: 0 0 60px rgba(16,185,129,0.1);
-    }
-    .pricing-badge {
-      display: inline-block;
-      background: var(--primary);
-      color: #000;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.3rem 0.9rem;
-      border-radius: 100px;
-      margin-bottom: 1.5rem;
-    }
-    .pricing-price {
-      font-size: 3.5rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1;
-    }
-    .pricing-price sup { font-size: 1.5rem; vertical-align: top; margin-top: 0.5rem; }
-    .pricing-period { font-size: 1rem; color: var(--text-muted); margin-bottom: 0.5rem; }
-    .pricing-trial { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem; }
-    .pricing-features {
-      list-style: none;
-      text-align: left;
-      margin-bottom: 2rem;
-    }
-    .pricing-features li {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.6rem 0;
-      font-size: 0.95rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .pricing-features li:last-child { border-bottom: none; }
-    .pricing-features li::before {
-      content: '✓';
-      color: var(--primary);
-      font-weight: 700;
-    }
-    .btn-pricing {
-      display: block;
-      background: var(--primary);
-      color: #000;
-      font-weight: 700;
-      font-size: 1rem;
-      padding: 1rem;
-      border-radius: 12px;
-      text-decoration: none;
-      transition: all 0.2s;
-      box-shadow: 0 0 20px rgba(16,185,129,0.25);
-    }
-    .btn-pricing:hover { background: var(--primary-dark); transform: translateY(-2px); }
-
-    /* TESTIMONIALS */
-    .testimonials-bg { background: var(--bg2); }
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-    .testimonial-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.75rem;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .testimonial-card:hover { transform: translateY(-4px); border-color: var(--primary); }
-    .testimonial-stars { color: var(--primary); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
-    .testimonial-text {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
-    }
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .author-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--primary-glow);
-      border: 1px solid var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .author-name { font-size: 0.9rem; font-weight: 700; }
-    .author-handle { font-size: 0.78rem; color: var(--text-muted); }
-
-    /* DOWNLOAD CTA */
-    .download-section {
-      text-align: center;
-      padding: 6rem 2rem;
-    }
-    .download-section h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-    }
-    .download-section p {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 2.5rem;
-    }
-    .download-btns {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* FOOTER */
-    footer {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
-      padding: 2rem;
-      text-align: center;
-    }
-    .footer-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .footer-copy { font-size: 0.85rem; color: var(--text-muted); }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--primary); }
   </style>
-  <!-- SEO:MANUS START -->
-  <meta name="description" content="GutCheck AI is an AI-powered gut health tracker. Log Bristol Scale, gut scores, and trends to gain real insights into your digestive health.">
-  <link rel="canonical" href="https://mygutcheck.app/">
-  <meta property="og:title" content="GutCheck AI: AI Gut Health Tracker &amp; Insights App">
-  <meta property="og:description" content="GutCheck AI is an AI-powered gut health tracker. Log Bristol Scale, gut scores, and trends to gain real insights into your digestive health.">
-  <meta property="og:image" content="https://mygutcheck.app/og-image.png">
-  <meta property="og:url" content="https://mygutcheck.app/">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="GutCheck AI: AI Gut Health Tracker &amp; Insights App">
-  <meta name="twitter:description" content="GutCheck AI is an AI-powered gut health tracker. Log Bristol Scale, gut scores, and trends to gain real insights into your digestive health.">
-  <meta name="twitter:image" content="https://mygutcheck.app/og-image.png">
-  <meta name="apple-itunes-app" content="app-id=6777498249">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  "name": "GutCheck AI: Know Your Gut",
-  "description": "GutCheck AI turns daily gut health logs, Bristol Scale entries, and symptoms into useful trends and insights.",
-  "operatingSystem": "iOS",
-  "applicationCategory": "HealthApplication",
-  "url": "https://mygutcheck.app/",
-  "downloadUrl": "https://apps.apple.com/us/app/id6777498249"
-}
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "GutCheck AI: Know Your Gut",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "iOS",
+    "downloadUrl": "https://apps.apple.com/us/app/gutcheck-ai-know-your-gut/id6777498249",
+    "description": "A private wellness tracker for recording gut-health observations and choosing optional AI reflection. It is not a medical device and does not provide diagnosis or treatment."
+  }
   </script>
-  <!-- SEO:MANUS END -->
 </head>
 <body>
+  <div class="page-glow" aria-hidden="true"></div>
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">🧬 <span>GutCheck</span> AI</a>
-  <ul class="nav-links">
-    <li><a href="#features">Features</a></li>
-    <li><a href="#how">How It Works</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-    <li><a href="https://apps.apple.com/us/app/id6777498249" class="btn-nav">Download Free</a></li>
-  </ul>
-</nav>
+  <header class="shell site-header">
+    <a class="brand" href="/" aria-label="GutCheck AI home"><span class="brand-mark" aria-hidden="true"></span><span>GutCheck <span class="brand-word-accent">AI</span></span></a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav class="desktop-nav" id="site-nav" aria-label="Primary navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a class="button button-primary" href="https://apps.apple.com/us/app/gutcheck-ai-know-your-gut/id6777498249" target="_blank" rel="noopener noreferrer">Download for iPhone <span class="arrow" aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <div class="hero-badge">🧬 AI Gut Health Tracking</div>
-      <h1>Finally Understand What Your <em>Gut</em> Is Telling You</h1>
-      <p>GutCheck AI turns your daily gut logs into actionable health insights. Track patterns, spot trends, and let AI coach you toward better digestive wellness — one day at a time.</p>
-      <div class="hero-ctas">
-        <a href="https://apps.apple.com/us/app/id6777498249" class="btn-primary">
-          🍎 Download on iOS
-        </a>
-        <a href="#" class="btn-secondary">
-          🤖 Get on Android
-        </a>
-      </div>
-    </div>
-    <div class="hero-mockup">
-      <div class="phone-mockup">
-        <div class="mockup-header">
-          <span class="mockup-title">TODAY'S GUT SCORE</span>
-          <span class="mockup-date">Jun 8</span>
+  <main>
+    <section class="hero shell">
+      <div class="hero-grid">
+        <div class="reveal">
+          <p class="hero-kicker">Private wellness tracking for iPhone</p>
+          <h1 class="display">Know your gut,<br><em>in your own context.</em></h1>
+          <p class="body-copy hero-copy">GutCheck is a calmer place to record what you notice — meals, symptoms, bowel patterns, and the small moments that can be hard to remember later. No gut score. No diagnosis. Just your private record, made useful over time.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://apps.apple.com/us/app/gutcheck-ai-know-your-gut/id6777498249" target="_blank" rel="noopener noreferrer">Get GutCheck for iPhone <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#how-it-works">See the approach <span class="arrow" aria-hidden="true">↓</span></a>
+          </div>
+          <p class="micro-copy"><strong>Wellness tracking, not medical advice.</strong> GutCheck does not diagnose, treat, or replace care from a qualified clinician.</p>
         </div>
-        <div class="score-ring">
-          <div class="score-circle">
-            <div class="score-inner">
-              <div class="score-num">82</div>
-              <div class="score-denom">/100</div>
+        <div class="phone-stage reveal" role="img" aria-label="Illustration of the GutCheck Today screen">
+          <div class="orb" aria-hidden="true"></div>
+          <div class="floating-note"><span>Private patterns</span>One entry is a note. A few entries become a more useful personal timeline.</div>
+          <div class="phone" aria-hidden="true">
+            <div class="phone-topline"><span class="phone-brand">GUTCHECK</span><span class="phone-meta">TODAY</span></div>
+            <div class="phone-section">YOUR PRIVATE RECORD</div>
+            <div class="phone-title">A small check-in<br>can be enough.</div>
+            <div class="phone-card">
+              <div class="phone-card-top"><span class="phone-card-label">Today</span><span class="phone-chip">PRIVATE</span></div>
+              <div class="phone-card-title">What would you like to notice?</div>
+              <div class="phone-card-copy">A few simple details are enough to build context over time.</div>
+              <span class="phone-action">Start a check-in</span>
             </div>
+            <div class="phone-row">
+              <div class="phone-mini"><div class="phone-mini-number">3</div><div class="phone-mini-text">Saved this week</div></div>
+              <div class="phone-mini"><div class="phone-mini-number">1</div><div class="phone-mini-text">Day at a time</div></div>
+            </div>
+            <div class="phone-tabbar"><span class="phone-tab active">Today</span><span class="phone-tab">Check-in</span><span class="phone-tab">History</span><span class="phone-tab">Patterns</span></div>
           </div>
-          <div class="score-label">Excellent</div>
-        </div>
-        <div class="mockup-stats">
-          <div class="mockup-stat">
-            <div class="mockup-stat-val">Type 4</div>
-            <div class="mockup-stat-label">Bristol Scale</div>
-          </div>
-          <div class="mockup-stat">
-            <div class="mockup-stat-val">2×</div>
-            <div class="mockup-stat-label">Today</div>
-          </div>
-        </div>
-        <div class="mockup-bar-section">
-          <div class="mockup-bar-label">
-            <span>Hydration</span><span>Good</span>
-          </div>
-          <div class="mockup-bar-track"><div class="mockup-bar-fill" style="width:78%"></div></div>
-          <div class="mockup-bar-label">
-            <span>Consistency</span><span>Ideal</span>
-          </div>
-          <div class="mockup-bar-track"><div class="mockup-bar-fill" style="width:91%"></div></div>
-          <div class="mockup-bar-label">
-            <span>7-Day Trend</span><span>↑ +5</span>
-          </div>
-          <div class="mockup-bar-track"><div class="mockup-bar-fill" style="width:82%"></div></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- SOCIAL PROOF -->
-<div class="social-proof">
-  <div class="social-proof-inner">
-    <div class="proof-label">Join thousands tracking<br>their gut health</div>
-    <div class="proof-divider"></div>
-    <div class="proof-stat">
-      <span class="proof-stat-val">10K+</span>
-      <span class="proof-stat-label">Logs Tracked</span>
-    </div>
-    <div class="proof-divider"></div>
-    <div class="proof-stat">
-      <span class="proof-stat-val">4.8★</span>
-      <span class="proof-stat-label">App Rating</span>
-    </div>
-    <div class="proof-divider"></div>
-    <div class="proof-stat">
-      <span class="proof-stat-val">AI</span>
-      <span class="proof-stat-label">Powered Insights</span>
-    </div>
-  </div>
-</div>
+    <section class="trust-strip" aria-label="GutCheck product principles">
+      <div class="shell">
+        <div class="trust-intro">A more considered way to track</div>
+        <div class="trust-item"><span class="trust-dot" aria-hidden="true"></span>Your record stays yours</div>
+        <div class="trust-item"><span class="trust-dot" aria-hidden="true"></span>Optional AI needs permission</div>
+        <div class="trust-item"><span class="trust-dot" aria-hidden="true"></span>No diagnosis or gut score</div>
+      </div>
+    </section>
 
-<!-- FEATURES -->
-<section id="features">
-  <div class="section-inner">
-    <div class="section-tag">Features</div>
-    <h2 class="section-title">Everything your gut health needs</h2>
-    <p class="section-sub">From simple daily logging to AI-driven analysis, GutCheck gives you a complete picture of your digestive health.</p>
-    <div class="features-grid">
-      <div class="feature-card">
-        <span class="feature-icon">📊</span>
-        <div class="feature-title">Bristol Scale Tracking</div>
-        <div class="feature-desc">Log every entry using the clinically validated 7-type Bristol Stool Scale. Understand what's normal — and what isn't — with clear visual guides.</div>
+    <section class="section shell" id="how-it-works">
+      <div class="section-header reveal">
+        <div><p class="eyebrow">A gentler daily rhythm</p><h2 class="section-title">Less pressure. More context.</h2></div>
+        <p class="body-copy">The point is not to quantify every feeling. It is to create a personal record that you can return to when something changes, when you meet with a clinician, or when you simply want to notice your own routine.</p>
       </div>
-      <div class="feature-card">
-        <span class="feature-icon">🎯</span>
-        <div class="feature-title">Daily Gut Score</div>
-        <div class="feature-desc">Get a personalized gut health score from 0–100 every day based on your logs, hydration, meals, and trend data. At a glance, know how your gut is doing.</div>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🎨</span>
-        <div class="feature-title">Color & Frequency</div>
-        <div class="feature-desc">Track color, texture, and frequency over time. GutCheck flags unusual patterns and explains what they might mean — no medical degree required.</div>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🤖</span>
-        <div class="feature-title">AI Coach</div>
-        <div class="feature-desc">Your personal AI gut health coach analyzes your logs and offers dietary, lifestyle, and hydration suggestions tailored specifically to your patterns.</div>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">📈</span>
-        <div class="feature-title">Trend Analysis</div>
-        <div class="feature-desc">See weekly and monthly charts of your gut health journey. Spot what's working, catch early warning signs, and celebrate consistent improvement.</div>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🔒</span>
-        <div class="feature-title">Private & Secure</div>
-        <div class="feature-desc">Your health data is deeply personal. GutCheck stores everything on-device with optional encrypted cloud backup. Your data is yours — always.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how" class="how-bg">
-  <div class="section-inner">
-    <div class="section-tag">How It Works</div>
-    <h2 class="section-title">Three steps to gut clarity</h2>
-    <p class="section-sub">Getting started takes less than a minute. GutCheck is designed to fit into your life, not interrupt it.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div>
-          <div class="step-title">Log Your Day</div>
-          <div class="step-desc">Open the app and log your bathroom visits in seconds. Add color, consistency, and any symptoms. The simpler the log, the more consistent you'll be.</div>
+      <div class="rhythm-layout">
+        <div class="rhythm-visual reveal" role="img" aria-label="Illustration of a personal GutCheck timeline">
+          <div class="timeline-label">A personal timeline</div>
+          <div class="timeline-title">Your observations can sit beside one another.</div>
+          <div class="timeline-lane">
+            <div class="lane-day"><div class="lane-date">Mon</div><div class="lane-shape mint"></div><div class="lane-note">Quick check-in</div><div class="lane-detail">A few things noticed</div></div>
+            <div class="lane-day"><div class="lane-date">Tue</div><div class="lane-shape apricot"></div><div class="lane-note">Meal note</div><div class="lane-detail">Added by you</div></div>
+            <div class="lane-day"><div class="lane-date">Wed</div><div class="lane-shape lavender"></div><div class="lane-note">Reflection</div><div class="lane-detail">Optional and private</div></div>
+            <div class="lane-day"><div class="lane-date">Thu</div><div class="lane-shape mint"></div><div class="lane-note">Quick check-in</div><div class="lane-detail">Your own words</div></div>
+            <div class="lane-day"><div class="lane-date">Fri</div><div class="lane-shape apricot"></div><div class="lane-note">One moment</div><div class="lane-detail">Worth remembering</div></div>
+          </div>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div>
-          <div class="step-title">AI Analyzes</div>
-          <div class="step-desc">Our AI engine processes your logs against thousands of gut health data points, identifying patterns, trends, and anomalies specific to your profile.</div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div>
-          <div class="step-title">Get Insights</div>
-          <div class="step-desc">Receive clear, actionable insights every day. Understand your triggers, track improvements, and get personalized tips that actually move the needle.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing">
-  <div class="section-inner">
-    <div style="text-align: center; margin-bottom: 3rem;">
-      <div class="section-tag">Pricing</div>
-      <h2 class="section-title">Simple, affordable, worth it</h2>
-      <p class="section-sub" style="margin: 0 auto;">Less than a cup of coffee a month for insights that could genuinely improve your quality of life.</p>
-    </div>
-    <div class="pricing-card">
-      <span class="pricing-badge">Most Popular</span>
-      <div class="pricing-price"><sup>$</sup>4.99</div>
-      <div class="pricing-period">per month</div>
-      <div class="pricing-trial">7-day free trial — cancel anytime</div>
-      <ul class="pricing-features">
-        <li>Unlimited daily gut logs</li>
-        <li>AI-powered gut health score</li>
-        <li>Bristol Scale & color tracking</li>
-        <li>Personalized AI coach insights</li>
-        <li>Weekly & monthly trend reports</li>
-        <li>Encrypted cloud backup</li>
-        <li>Priority customer support</li>
-      </ul>
-      <a href="https://apps.apple.com/us/app/id6777498249" class="btn-pricing">Start Free Trial</a>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section class="testimonials-bg">
-  <div class="section-inner">
-    <div class="section-tag">Testimonials</div>
-    <h2 class="section-title">Real people, real results</h2>
-    <p class="section-sub">Thousands of people are already using GutCheck to take control of their digestive health.</p>
-    <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <div class="testimonial-stars">★★★★★</div>
-        <div class="testimonial-text">"I'd been dealing with IBS for years and never knew what was triggering it. After two weeks with GutCheck, the AI pinpointed a pattern I'd completely missed. Game changer."</div>
-        <div class="testimonial-author">
-          <div class="author-avatar">S</div>
-          <div>
-            <div class="author-name">Sarah M.</div>
-            <div class="author-handle">GutCheck user since Jan 2025</div>
+        <div class="reveal">
+          <p class="eyebrow">A clear, non-clinical path</p>
+          <div class="rhythm-points">
+            <div class="rhythm-point"><div class="point-number">01</div><div><div class="point-title">Check in when it helps.</div><p class="point-copy">Log a simple observation in moments, not homework. Your basic private check-in stays available without a subscription.</p></div></div>
+            <div class="rhythm-point"><div class="point-number">02</div><div><div class="point-title">See your own timeline.</div><p class="point-copy">GutCheck organizes what you chose to record, so you can notice your own patterns without turning one entry into a conclusion.</p></div></div>
+            <div class="rhythm-point"><div class="point-number">03</div><div><div class="point-title">Choose deeper reflection.</div><p class="point-copy">If you want AI support, you choose the tool and give a specific permission first. You can change your mind in Settings.</p></div></div>
           </div>
         </div>
       </div>
-      <div class="testimonial-card">
-        <div class="testimonial-stars">★★★★★</div>
-        <div class="testimonial-text">"I was skeptical about a gut tracking app, but the daily score keeps me honest. It's weirdly motivating to watch my score improve as I drink more water and eat better."</div>
-        <div class="testimonial-author">
-          <div class="author-avatar">J</div>
-          <div>
-            <div class="author-name">James T.</div>
-            <div class="author-handle">GutCheck user since Mar 2025</div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="shell">
+        <div class="section-header reveal">
+          <div><p class="eyebrow">Designed around your choices</p><h2 class="section-title">A product that earns trust through restraint.</h2></div>
+          <p class="body-copy">GutCheck is intentionally built to avoid shortcuts that can make wellness tools feel more certain than they are. Your experience should be useful without being alarming, pushy, or vague.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><div class="step-number">01 / RECORD</div><h3>Start with what happened.</h3><p>Use a quick, editable check-in to capture the information that feels useful to you. The product does not ask you to chase a daily score.</p><div class="step-art art-orbit" aria-hidden="true"></div></article>
+          <article class="step reveal"><div class="step-number">02 / REVIEW</div><h3>Keep a timeline you can understand.</h3><p>Review your saved observations in context. GutCheck labels summaries as observations, not as a health assessment or medical conclusion.</p><div class="step-art art-cards" aria-hidden="true"><div class="art-card"></div><div class="art-card"></div><div class="art-card"></div></div></article>
+          <article class="step reveal"><div class="step-number">03 / CHOOSE</div><h3>Use optional AI on your terms.</h3><p>Pro tools are clearly optional. Before an AI reflection uses private wellness context, GutCheck explains the purpose and asks for permission.</p><div class="step-art art-lock" aria-hidden="true"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="pro">
+      <div class="pro-layout">
+        <div class="pro-panel reveal">
+          <div class="pro-label"><i aria-hidden="true"></i> Optional GutCheck Pro</div>
+          <h3>More room to reflect, not more pressure.</h3>
+          <p>GutCheck Pro adds private tools for people who want to keep a richer personal record. Subscription choices and exact pricing are always shown in the App Store before confirmation.</p>
+          <div class="pro-list">
+            <div class="pro-list-item">Private photo reference for your own timeline</div>
+            <div class="pro-list-item">Optional AI wellness reflections</div>
+            <div class="pro-list-item">A non-diagnostic GutCheck Coach</div>
+          </div>
+          <div class="pro-ghost" aria-hidden="true">PRO</div>
+        </div>
+        <div class="pro-aside reveal">
+          <div><p class="eyebrow">What makes this different</p><h2 class="section-title">The boundary is part of the feature.</h2></div>
+          <div class="aside-card"><div class="aside-card-title">No automatic “analysis” of your health content.</div><p class="aside-card-copy">A paid subscription alone does not grant a broad permission to process personal wellness information. <b>Permission is purpose-specific.</b></p></div>
+          <div class="aside-card"><div class="aside-card-title">No promise to diagnose a trigger.</div><p class="aside-card-copy">AI tools offer general wellness reflection and can help you organize questions, but they do not provide diagnosis, treatment, or a substitute for professional care.</p></div>
+          <div class="aside-card"><div class="aside-card-title">No mystery about where to change your mind.</div><p class="aside-card-copy">You can review and revoke AI permissions in the app’s Settings. You can also restore subscriptions and request account deletion from the app.</p></div>
+          <a class="button button-quiet" href="https://apps.apple.com/us/app/gutcheck-ai-know-your-gut/id6777498249" target="_blank" rel="noopener noreferrer">Explore Pro in the App Store <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="privacy">
+      <div class="shell">
+        <div class="section-header reveal">
+          <div><p class="eyebrow">Privacy is a product decision</p><h2 class="section-title">Your wellness record deserves clear boundaries.</h2></div>
+          <p class="body-copy">GutCheck uses an authenticated, cloud-backed account to make your private record available on your device. Optional photos are stored in private, owner-scoped storage; they are not public on the web.</p>
+        </div>
+        <div class="privacy-grid">
+          <div class="privacy-main reveal"><p class="eyebrow">The short version</p><h3>We don’t sell your gut-health logs for advertising.</h3><p>GutCheck is designed to support your private wellness tracking. We use data to provide the features you request, protect the service, and understand high-level product use without recording the content of your health entries in product analytics.</p><a class="button button-quiet" href="/privacy">Read the Privacy Policy <span class="arrow" aria-hidden="true">→</span></a></div>
+          <div class="privacy-stack reveal">
+            <article class="privacy-tile"><div class="privacy-tile-kicker">Specific permission</div><h4>AI is opt-in by purpose.</h4><p>Before an optional AI tool receives relevant wellness context, the app explains what it needs and records your choice.</p></article>
+            <article class="privacy-tile"><div class="privacy-tile-kicker">Your controls</div><h4>Change your mind from Settings.</h4><p>Manage AI permissions, restore a subscription, and initiate account deletion in the app. Read the policy for the full detail.</p></article>
           </div>
         </div>
       </div>
-      <div class="testimonial-card">
-        <div class="testimonial-stars">★★★★★</div>
-        <div class="testimonial-text">"My gastroenterologist was actually impressed when I came in with 3 months of trend data from GutCheck. It helped us make decisions faster. Worth every penny."</div>
-        <div class="testimonial-author">
-          <div class="author-avatar">R</div>
-          <div>
-            <div class="author-name">Rachel K.</div>
-            <div class="author-handle">GutCheck user since Nov 2024</div>
-          </div>
+    </section>
+
+    <section class="section shell" id="faq">
+      <div class="faq-layout">
+        <div class="reveal"><p class="eyebrow">Good questions</p><h2 class="section-title">A few clear answers.</h2><p class="body-copy">GutCheck is built for people who want a thoughtful wellness tracker — not a product that turns ordinary observations into medical claims.</p></div>
+        <div class="faq-list reveal">
+          <details><summary>Is GutCheck AI medical advice?</summary><p>No. GutCheck is a wellness tracking and informational tool. It does not diagnose, treat, or replace care from a qualified clinician. If you have concerning, severe, or persistent symptoms, seek professional medical advice.</p></details>
+          <details><summary>Does a subscription automatically let AI read my logs?</summary><p>No. Pro unlocks optional tools, but GutCheck asks for a specific AI permission before it processes relevant private wellness context for a given purpose. You can review or revoke that choice in Settings.</p></details>
+          <details><summary>Can I use GutCheck without Pro?</summary><p>Yes. The core private check-in experience is available without a subscription. Pro is optional for people who want to use private photo reference, AI reflection, and the GutCheck Coach.</p></details>
+          <details><summary>How do I manage or cancel a subscription?</summary><p>Subscriptions are purchased and managed through your Apple ID. Your current options, price, renewal terms, and cancellation controls are shown by Apple before confirmation and in your App Store subscription settings.</p></details>
+          <details><summary>Can I delete my account?</summary><p>Yes. The app includes an account-deletion control in Settings. Read the Privacy Policy and Terms of Service for the current details of how account deletion is handled.</p></details>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- DOWNLOAD CTA -->
-<div class="download-section">
-  <h2>Start understanding your gut today</h2>
-  <p>Download free. No commitments. 7-day trial included.</p>
-  <div class="download-btns">
-    <a href="https://apps.apple.com/us/app/id6777498249" class="btn-primary">🍎 Download on iOS</a>
-    <a href="#" class="btn-secondary">🤖 Get on Android</a>
-  </div>
-</div>
+    <section class="download shell">
+      <div class="download-card reveal">
+        <div class="download-content"><p class="eyebrow">Take the first small note</p><h2>Your body has context. Give yourself a place to keep it.</h2><p>Download GutCheck AI on iPhone and start with one private observation. No score to chase. No pressure to be perfect.</p><div class="download-actions"><a class="app-store-badge" href="https://apps.apple.com/us/app/gutcheck-ai-know-your-gut/id6777498249" target="_blank" rel="noopener noreferrer" aria-label="Download GutCheck AI on the App Store"><span class="apple" aria-hidden="true">●</span><span><span class="store-small">Download on the</span><span class="store-large">App Store</span></span></a><span class="download-note">Available for iPhone. Subscription options are shown in the app before purchase.</span></div></div>
+      </div>
+    </section>
+  </main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-copy">© 2026 GutCheck AI. All rights reserved.</div>
-    <div class="footer-links">
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms of Service</a>
+  <footer>
+    <div class="shell footer-row">
+      <a class="brand" href="/" aria-label="GutCheck AI home"><span class="brand-mark" aria-hidden="true"></span><span>GutCheck <span class="brand-word-accent">AI</span></span></a>
+      <div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@gutcheckai.io">Support</a><a href="https://apps.apple.com/us/app/gutcheck-ai-know-your-gut/id6777498249" target="_blank" rel="noopener noreferrer">App Store</a></div>
+      <p class="footer-copy">© <span id="year"></span> GutCheck AI. Wellness tracking, not medical advice.</p>
     </div>
-  </div>
-</footer>
-<!-- SEO:COPY START -->
-<section id="seo-landing-copy" aria-labelledby="seo-landing-heading" style="max-width:1100px;margin:0 auto;padding:64px 24px;line-height:1.65">
-<h1>Unlock Your Gut's Secrets with GutCheck AI: The Ultimate AI Gut Health Tracker</h1>
-<p>Are you tired of guessing what's affecting your digestive well-being? GutCheck AI is the revolutionary <strong>AI gut health tracker</strong> designed to transform your understanding of your body. This intuitive <strong>gut health app</strong> empowers you to log daily symptoms, track the Bristol Scale, and monitor your gut scores, providing you with <strong>personalized gut health</strong> insights that truly matter. Say goodbye to generic advice and hello to data-driven wellness.</p>
-<h2>Your Personal Digestive Health Tracker</h2>
-<p>GutCheck AI acts as your dedicated <strong>digestive health tracker</strong>, meticulously recording your daily inputs and translating them into actionable trends. Our advanced AI analyzes your logs, helping you identify patterns and triggers that impact your gut. Whether you're managing a chronic condition or simply striving for better digestive wellness, GutCheck AI provides the clarity you need.</p>
-<h2>Gain Deep Gut Microbiome Insights</h2>
-<p>Beyond simple tracking, GutCheck AI delves into the world of <strong>gut microbiome insights</strong>. By correlating your daily habits with your gut scores and Bristol Scale data, the app helps you understand the complex interplay within your digestive system. Discover how diet, stress, and lifestyle choices influence your gut health and learn how to optimize for a healthier you.</p>
-<h3>Key Features:</h3>
-<ul>
-<li><strong>AI-Powered Analysis:</strong> Get real insights from your daily logs, not just raw data.</li>
-<li><strong>Bristol Scale Tracking:</strong> Accurately monitor and understand your bowel movements.</li>
-<li><strong>Gut Score Monitoring:</strong> Visualize your gut health trends over time.</li>
-<li><strong>Personalized Reports:</strong> Receive tailored feedback and recommendations.</li>
-<li><strong>Intuitive Logging:</strong> Easily record food, symptoms, and lifestyle factors.</li>
-</ul>
-<p>Ready to take control of your digestive health? Download GutCheck AI today and start your journey towards a happier, healthier gut!</p>
-</section>
-<!-- SEO:COPY END -->
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.desktop-nav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.textContent = isOpen ? 'Close' : 'Menu';
+      });
+      nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = 'Menu';
+      }));
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      }), { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+    } else {
+      document.querySelectorAll('.reveal').forEach((element) => element.classList.add('visible'));
+    }
+  </script>
 </body>
 </html>

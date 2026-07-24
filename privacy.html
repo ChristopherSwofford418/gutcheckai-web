@@ -1,119 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy | GutCheck AI</title>
-  <meta name="description" content="GutCheck AI Privacy Policy. GutCheck AI is a local-first gut-health tracking app that does not display ads or sell personal information." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071A17">
+  <meta name="description" content="GutCheck AI Privacy Policy">
+  <link rel="canonical" href="https://gutcheckai.io/privacy">
+  <title>Privacy Policy — GutCheck AI</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0f1a; color: #e2e8f0; line-height: 1.7; }
-    nav { background: #0d1525; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 16px 24px; display: flex; align-items: center; gap: 10px; }
-    .logo { font-size: 22px; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-    .logo span { background: linear-gradient(135deg, #10b981, #059669); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .container { max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; }
-    h1 { font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 8px; }
-    .date { color: #64748b; font-size: 14px; margin-bottom: 40px; }
-    h2 { font-size: 18px; font-weight: 700; color: #fff; margin: 36px 0 12px; }
-    p { color: #94a3b8; margin-bottom: 14px; font-size: 15px; }
-    ul { color: #94a3b8; margin: 0 0 14px 20px; font-size: 15px; }
-    li { margin-bottom: 6px; }
-    a { color: #10b981; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    hr { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 40px 0; }
-    .note { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
-    .note p { color: #34d399; margin: 0; font-size: 14px; }
-    strong { color: #e2e8f0; }
-    footer { text-align: center; padding: 24px; color: #475569; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.06); }
-    footer a { color: #64748b; margin: 0 8px; }
-    .med-banner { background: #1a1200; border-bottom: 2px solid #78350f; padding: 14px 24px; text-align: center; }
-    .med-banner strong { color: #f59e0b; font-size: 15px; }
-    .med-banner p { color: #d4a017; font-size: 13px; margin: 4px 0 0; }
-    .med-box { background: #1a1200; border: 2px solid #78350f; border-radius: 12px; padding: 20px 24px; margin: 0 0 32px; }
-    .med-box h3 { color: #f59e0b; font-size: 17px; font-weight: 800; margin-bottom: 10px; }
-    .med-box p { color: #d4a017; font-size: 14px; margin-bottom: 8px; }
-    .med-box p:last-child { margin-bottom: 0; }
+    :root { --ink:#071A17; --surface:#102522; --surface-raised:#17322D; --mint:#83E3B1; --apricot:#FFB56B; --lavender:#B5A8FF; --ivory:#F5F7F1; --mist:#B4C4BD; --line:#28443C; --radius:24px; }
+    * { box-sizing:border-box; } html { scroll-behavior:smooth; } body { background:var(--ink); color:var(--ivory); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; margin:0; }
+    a { color:var(--mint); } a:focus-visible { outline:3px solid var(--apricot); outline-offset:3px; }
+    .shell { margin-inline:auto; width:min(900px,calc(100% - 40px)); }.nav { align-items:center; display:flex; height:88px; justify-content:space-between; }.brand { align-items:center; color:var(--ivory); display:inline-flex; font-size:1.1rem; font-weight:900; gap:.65rem; letter-spacing:-.035em; text-decoration:none; }.mark { background:var(--mint); border-radius:50%; display:inline-block; height:32px; overflow:hidden; position:relative; width:32px; }.mark::before { background:var(--ink); border-radius:50% 60% 50% 60%; content:""; height:16px; left:9px; position:absolute; top:9px; transform:rotate(33deg); width:10px; }.mark::after { background:var(--ivory); border-radius:100%; content:""; height:5px; position:absolute; right:7px; top:6px; transform:rotate(-24deg); width:10px; }.accent { color:var(--mint); }.back { color:var(--mist); font-size:.85rem; font-weight:750; text-decoration:none; }.back:hover { color:var(--ivory); }
+    .page { padding:3.4rem 0 6rem; }.eyebrow { color:var(--mint); font-size:.71rem; font-weight:900; letter-spacing:.13em; text-transform:uppercase; }.title { font-size:clamp(2.75rem,6vw,5rem); letter-spacing:-.065em; line-height:.95; margin:.72rem 0 1rem; }.lead { color:var(--mist); font-size:1.1rem; max-width:58ch; }.date { color:var(--mist); font-size:.86rem; margin-top:1.2rem; }
+    .notice { background:linear-gradient(135deg,rgba(255,181,107,.15),rgba(16,37,34,.88)); border:1px solid rgba(255,181,107,.5); border-radius:var(--radius); margin:2.6rem 0; padding:1.35rem 1.45rem; }.notice strong { color:var(--apricot); display:block; font-size:.9rem; letter-spacing:.04em; text-transform:uppercase; }.notice p { color:var(--ivory); margin:.45rem 0 0; }
+    .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); margin:2rem 0 3.25rem; padding:1.4rem 1.5rem; }.toc h2 { color:var(--ivory); font-size:1rem; margin:0 0 .7rem; }.toc ol { columns:2; gap:2rem; margin:0; padding-left:1.25rem; }.toc li { color:var(--mist); font-size:.9rem; margin:.35rem 0; }.toc a { color:var(--mist); text-decoration:none; }.toc a:hover { color:var(--mint); }
+    article { max-width:760px; } section { border-top:1px solid var(--line); padding:2.15rem 0; } h2 { color:var(--ivory); font-size:1.47rem; letter-spacing:-.035em; line-height:1.13; margin:0 0 .8rem; } h3 { color:var(--ivory); font-size:1rem; margin:1.25rem 0 .35rem; } p,li { color:var(--mist); font-size:.96rem; } p { margin:.7rem 0; } ul { margin:.7rem 0 0; padding-left:1.25rem; } li { margin:.35rem 0; }.callout { background:rgba(181,168,255,.08); border-left:3px solid var(--lavender); border-radius:0 14px 14px 0; color:var(--ivory); font-size:.94rem; margin-top:1rem; padding:1rem 1.1rem; }.callout strong { color:var(--lavender); }.table-wrap { overflow-x:auto; margin:1rem 0; } table { border-collapse:collapse; min-width:640px; width:100%; } th,td { border:1px solid var(--line); padding:.8rem .9rem; text-align:left; vertical-align:top; } th { background:var(--surface-raised); color:var(--ivory); font-size:.82rem; } td { color:var(--mist); font-size:.86rem; }.fine { color:var(--mist); font-size:.81rem; }.contact { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); margin-top:2.2rem; padding:1.5rem; }.footer { border-top:1px solid var(--line); color:var(--mist); font-size:.78rem; padding:2rem 0 3rem; }.footer-row { align-items:center; display:flex; flex-wrap:wrap; gap:.8rem 1.5rem; justify-content:space-between; }.links { display:flex; flex-wrap:wrap; gap:.75rem 1.2rem; }.links a { color:var(--mist); font-weight:750; text-decoration:none; }.links a:hover { color:var(--mint); }
+    @media(max-width:650px){.shell{width:min(100% - 32px,900px)}.nav{height:76px}.page{padding-top:2.5rem}.toc ol{columns:1}.title{max-width:9ch}.footer-row{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
 <body>
-  <div class="med-banner">
-    <strong>⚠️ NOT MEDICAL ADVICE</strong>
-    <p>GutCheck AI is a wellness tracking tool for informational purposes only. It does not provide medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional.</p>
-  </div>
-  <nav>
-    <a href="/" class="logo">GutCheck <span>AI</span></a>
-  </nav>
-  <div class="container">
-    <h1>Privacy Policy</h1>
-    <p class="date">Last updated: June 15, 2026</p>
+  <header class="shell nav"><a class="brand" href="/" aria-label="GutCheck AI home"><span class="mark" aria-hidden="true"></span><span>GutCheck <span class="accent">AI</span></span></a><a class="back" href="/">← Back to GutCheck</a></header>
+  <main class="shell page">
+    <p class="eyebrow">Your privacy, clearly stated</p>
+    <h1 class="title">Privacy Policy</h1>
+    <p class="lead">This policy explains how GutCheck AI handles information when you use our iPhone app and the gutcheckai.io website.</p>
+    <p class="date">Last updated: July 24, 2026</p>
 
-    <div class="med-box">
-      <h3>⚠️ Important: Not Medical Advice</h3>
-      <p>GutCheck AI is a wellness tracking and informational tool only. It does <strong>not</strong> provide medical advice, diagnosis, or treatment of any kind.</p>
-      <p>The AI-generated insights, gut health scores, and recommendations in this app are for general informational and wellness purposes only. They are <strong>not</strong> a substitute for professional medical advice, diagnosis, or treatment.</p>
-      <p>Always seek the advice of your physician or other qualified healthcare provider with any questions you may have regarding a medical condition. <strong>Never disregard professional medical advice or delay in seeking it because of something you have read or seen in this app.</strong></p>
-    </div>
+    <div class="notice"><strong>Wellness tracking, not medical advice</strong><p>GutCheck AI is a wellness tracking and informational tool. It does not provide medical advice, diagnosis, or treatment. For concerning, severe, or persistent symptoms, contact a qualified healthcare professional.</p></div>
 
-    <p>GutCheck AI ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how information is handled when you use the GutCheck AI mobile application for personal gut-health tracking.</p>
+    <nav class="toc" aria-label="Privacy policy contents"><h2>In this policy</h2><ol><li><a href="#scope">Scope and summary</a></li><li><a href="#information">Information we handle</a></li><li><a href="#use">How we use information</a></li><li><a href="#ai">Optional AI features</a></li><li><a href="#sharing">Service providers and sharing</a></li><li><a href="#analytics">Product analytics</a></li><li><a href="#choices">Your choices and controls</a></li><li><a href="#security">Security and retention</a></li><li><a href="#children">Children’s privacy</a></li><li><a href="#changes">Changes and contact</a></li></ol></nav>
 
-    <h2>Local-First Data Handling</h2>
-    <div class="note">
-      <p>GutCheck AI is designed as a local-first wellness tracking app. Gut-health logs, food notes, symptoms, personal experiences, and related tracking information are stored on your device and are not sold to advertisers.</p>
-    </div>
+    <article>
+      <section id="scope"><h2>1. Scope and summary</h2><p>GutCheck AI (“GutCheck,” “we,” “us,” or “our”) provides a personal wellness-tracking app and related website. This policy applies to the GutCheck AI iPhone app, gutcheckai.io, and related support communications.</p><p>GutCheck is built around a cloud-backed, authenticated account so that the app can provide your private tracking experience. We do not sell your personal wellness information for advertising. We do not display third-party advertising in the app.</p></section>
 
-    <h2>Information You Enter</h2>
-    <p>You may choose to enter gut-health logs, food notes, symptoms, stool markers, personal observations, and wellness goals. This information is used to help you track patterns and view insights inside the app.</p>
+      <section id="information"><h2>2. Information we handle</h2><p>The information we handle depends on what you choose to use. We ask you not to enter information you do not want associated with your private wellness record.</p><div class="table-wrap"><table><thead><tr><th>Category</th><th>Examples</th><th>Why it is handled</th></tr></thead><tbody><tr><td>Account information</td><td>Email address, authentication credentials, and optional profile details.</td><td>To create, secure, and operate your account.</td></tr><tr><td>Wellness information you choose to record</td><td>Check-ins, notes, meals, symptoms, bowel-pattern labels, and other observations you elect to save.</td><td>To provide your personal timeline, history, and related app features.</td></tr><tr><td>Optional photos</td><td>Images you elect to attach to a private check-in.</td><td>To provide optional private photo reference. Photos are stored in private, owner-scoped storage rather than made public on the web.</td></tr><tr><td>Subscription-entitlement information</td><td>Whether an App Store subscription is active and transaction information needed to verify access.</td><td>To enable, restore, and protect optional Pro access. Apple processes payments; we do not receive your full payment-card number.</td></tr><tr><td>Support communications</td><td>The information you include when you contact support.</td><td>To respond to your request and maintain the service.</td></tr></tbody></table></div></section>
 
-    <h2>Ads and Advertising Data</h2>
-    <p>GutCheck AI does <strong>not</strong> display third-party advertisements in the submitted mobile app build. We do <strong>not</strong> use Google AdMob in this build, and we do <strong>not</strong> collect device advertising IDs for advertising purposes.</p>
+      <section id="use"><h2>3. How we use information</h2><p>We use the information described above to provide and maintain GutCheck, protect accounts and features against misuse, respond to support requests, and make the product work as described. We may also use de-identified or aggregate information to understand high-level product performance.</p><p>We do not use the text of your wellness notes, your messages, photo content, or other health-entry content as product-analytics events. We do not sell or rent personal wellness information for third-party advertising or marketing.</p></section>
 
-    <h2>How We Use Information</h2>
-    <ul>
-      <li>To provide gut-health logging, tracking, history, and insight features in the app.</li>
-      <li>To help you review patterns in your personal wellness information.</li>
-      <li>To respond to support requests if you contact us directly.</li>
-      <li>To maintain app functionality, safety, and reliability.</li>
-    </ul>
+      <section id="ai"><h2>4. Optional AI features and consent</h2><p>GutCheck may offer optional AI-powered wellness reflections and coaching. Those features are not medical advice, diagnosis, or treatment. They may be useful for organizing general wellness questions or reflecting on a record you already chose to keep, but they are not a substitute for a qualified clinician.</p><p>Before an optional AI feature processes relevant private wellness context, the app presents a purpose-specific request for permission. For example, a request to use the GutCheck Coach is separate from a request to generate an optional reflection about a saved log. You may decline, or revoke an existing permission, in the app’s Settings.</p><div class="callout"><strong>Important:</strong> A paid subscription does not itself grant blanket permission for AI to process personal wellness information. The app asks separately when a feature needs a specific category of context for a specific purpose.</div></section>
 
-    <h2>Third-Party Services</h2>
-    <p>The submitted GutCheck AI build does not share your personal gut-health logs with advertising networks. If app distribution, crash diagnostics, or platform services are used by Apple or Google, those services are governed by the applicable platform terms and privacy policies.</p>
+      <section id="sharing"><h2>5. Service providers and sharing</h2><p>We use service providers to operate the app, including providers that support authentication, cloud database services, private file storage, and secure server functions. We may use an AI-processing service provider only when you choose an optional feature and provide the applicable in-app permission. These providers may process information on our behalf solely to provide and protect the service.</p><p>We may also disclose information if required by law, lawful process, or a valid governmental request; to protect the rights, safety, and security of GutCheck, our users, or others; or in connection with a corporate transaction such as a merger or acquisition, subject to applicable law.</p><p>Apple independently processes App Store purchases and subscription management under Apple’s own terms and privacy policy. We receive only the information necessary to verify and administer your GutCheck subscription entitlement.</p></section>
 
-    <h2>Data Sharing</h2>
-    <p>We do not sell, rent, or share your personal information with third parties for advertising or marketing purposes. We do not use your gut-health logs for third-party advertising.</p>
+      <section id="analytics"><h2>6. Product analytics</h2><p>We use limited, privacy-minimized events to understand whether core product flows work. For example, we may record that a user opened a screen, started or completed a check-in, viewed a paywall, began or completed a purchase, restored a purchase, or was shown a review prompt.</p><p>These events are designed to contain only allow-listed product metadata such as an event name, app surface, optional plan selection, and app version. They are not designed to include notes, meals, symptoms, photos, AI prompts, AI responses, or other health-entry content.</p></section>
 
-    <h2>Data Security</h2>
-    <p>Because GutCheck AI is local-first, the security of information stored on your device depends in part on your device security settings. We recommend using a device passcode, biometric lock, and operating-system security updates.</p>
+      <section id="choices"><h2>7. Your choices and controls</h2><ul><li><strong>AI permissions:</strong> Review or revoke optional AI permissions in the app’s Settings.</li><li><strong>Subscriptions:</strong> Restore an eligible purchase in the app, and manage or cancel subscriptions through your Apple ID and App Store subscription settings.</li><li><strong>Account deletion:</strong> Start account deletion in the app’s Settings. The account-deletion action is designed to delete the requesting account’s app data and private stored objects rather than another user’s information.</li><li><strong>Access and support:</strong> Contact us at <a href="mailto:support@gutcheckai.io">support@gutcheckai.io</a> with privacy questions or a request related to your information.</li></ul><p>Some privacy laws may give you additional rights, such as the right to request access, correction, deletion, or information about processing. We will respond to a verified request as required by applicable law.</p></section>
 
-    <h2>Not Medical Advice</h2>
-    <p>GutCheck AI is a wellness tracking tool intended for informational purposes only. The app does <strong>not</strong> provide medical advice, diagnosis, or treatment. The AI-generated insights, gut health scores, and recommendations are for general informational and wellness purposes only and are <strong>not</strong> a substitute for professional medical advice.</p>
-    <p>Always consult a qualified healthcare professional for any medical concerns or decisions related to your digestive health. Never disregard professional medical advice or delay in seeking it because of something you have read or seen in this app.</p>
+      <section id="security"><h2>8. Security and retention</h2><p>We use administrative, technical, and access-control measures designed to protect information, including authenticated account access and private, owner-scoped access for optional photo storage. No system is perfectly secure, and we cannot guarantee absolute security.</p><p>We retain information for as long as reasonably necessary to provide the service, meet legal obligations, resolve disputes, enforce agreements, and maintain security. After an account-deletion request, active account data is removed according to our deletion process, subject to lawful retention needs and the normal lifecycle of secure system backups.</p></section>
 
-    <h2>Children's Privacy</h2>
-    <p>GutCheck AI is intended for adults and is not directed to children. We do not knowingly collect personal information from children.</p>
+      <section id="children"><h2>9. Children’s privacy</h2><p>GutCheck is not directed to children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child has provided personal information to us, please contact us at <a href="mailto:support@gutcheckai.io">support@gutcheckai.io</a>.</p></section>
 
-    <h2>Your Choices</h2>
-    <ul>
-      <li>You can choose what information to enter into the app.</li>
-      <li>You can delete app data by using available in-app controls or by removing the app from your device.</li>
-      <li>You can contact us with privacy questions using the email address below.</li>
-    </ul>
-
-    <h2>Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. If we make material changes, we will update the date above and provide notice where required.</p>
-
-    <hr />
-
-    <h2>Contact Us</h2>
-    <p>Questions about this Privacy Policy?</p>
-    <p>Email: <a href="mailto:support@gutcheckai.io">support@gutcheckai.io</a></p>
-    <p>Website: <a href="https://gutcheckai.io">gutcheckai.io</a></p>
-  </div>
-  <footer>
-    <a href="/">Home</a>
-    <a href="/privacy.html">Privacy Policy</a>
-    <a href="/terms.html">Terms of Service</a>
-    <br /><br />
-    &copy; 2026 GutCheck AI. All rights reserved.
-  </footer>
+      <section id="changes"><h2>10. Changes to this policy and contact</h2><p>We may update this policy when the app, applicable law, or our data practices change. If we make material changes, we will update the “Last updated” date and provide any additional notice required by law.</p><div class="contact"><h3>Questions or privacy requests?</h3><p>Email <a href="mailto:support@gutcheckai.io">support@gutcheckai.io</a> or visit <a href="https://gutcheckai.io">gutcheckai.io</a>.</p></div></section>
+    </article>
+  </main>
+  <footer class="footer"><div class="shell footer-row"><span>© <span id="year"></span> GutCheck AI.</span><div class="links"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@gutcheckai.io">Support</a></div><span>Wellness tracking, not medical advice.</span></div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
