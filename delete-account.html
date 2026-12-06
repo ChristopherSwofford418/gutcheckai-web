@@ -4,65 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071A17">
-  <meta name="description" content="How to delete a GutCheck AI account and associated app data">
+  <meta name="description" content="How to delete GutCue app data, what identifiable records remain, and why deletion does not cancel Apple billing.">
   <link rel="canonical" href="https://gutcheckai.io/delete-account">
-  <title>Delete Your Account — GutCheck AI</title>
+  <title>Delete your GutCue data — GutCue</title>
   <style>
-    :root{--ink:#071A17;--surface:#102522;--mint:#83E3B1;--apricot:#FFB56B;--ivory:#F5F7F1;--mist:#B4C4BD;--line:#28443C;--radius:24px}*{box-sizing:border-box}body{background:var(--ink);color:var(--ivory);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;margin:0}a{color:var(--mint)}a:focus-visible{outline:3px solid var(--apricot);outline-offset:3px}.shell{margin-inline:auto;width:min(900px,calc(100% - 40px))}.nav{align-items:center;display:flex;height:88px;justify-content:space-between}.brand{align-items:center;color:var(--ivory);display:inline-flex;font-size:1.1rem;font-weight:900;gap:.65rem;letter-spacing:-.035em;text-decoration:none}.mark{background:var(--mint);border-radius:50%;display:inline-block;height:32px;overflow:hidden;position:relative;width:32px}.mark:before{background:var(--ink);border-radius:50% 60% 50% 60%;content:"";height:16px;left:9px;position:absolute;top:9px;transform:rotate(33deg);width:10px}.mark:after{background:var(--ivory);border-radius:100%;content:"";height:5px;position:absolute;right:7px;top:6px;transform:rotate(-24deg);width:10px}.accent{color:var(--mint)}.back{color:var(--mist);font-size:.85rem;font-weight:750;text-decoration:none}.page{padding:3.4rem 0 6rem}.eyebrow{color:var(--mint);font-size:.71rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.title{font-size:clamp(2.75rem,6vw,5rem);letter-spacing:-.065em;line-height:.95;margin:.72rem 0 1rem}.lead{color:var(--mist);font-size:1.1rem;max-width:62ch}.notice,.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:2rem 0;padding:1.45rem}.notice{background:linear-gradient(135deg,rgba(131,227,177,.12),rgba(16,37,34,.88));border-color:rgba(131,227,177,.45)}article{max-width:760px}section{border-top:1px solid var(--line);padding:2.15rem 0}h2{font-size:1.47rem;letter-spacing:-.035em;line-height:1.13;margin:0 0 .8rem}h3{font-size:1rem;margin:1.2rem 0 .35rem}p,li{color:var(--mist);font-size:.96rem}ol,ul{padding-left:1.35rem}li{margin:.5rem 0}.button{align-items:center;background:var(--mint);border-radius:999px;color:var(--ink);display:inline-flex;font-weight:850;margin-top:.7rem;padding:.8rem 1.2rem;text-decoration:none}.fine{font-size:.84rem}.footer{border-top:1px solid var(--line);color:var(--mist);font-size:.78rem;padding:2rem 0 3rem}.footer-row{align-items:center;display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between}.links{display:flex;flex-wrap:wrap;gap:.75rem 1.2rem}.links a{color:var(--mist);font-weight:750;text-decoration:none}@media(max-width:650px){.shell{width:min(100% - 32px,900px)}.nav{height:76px}.page{padding-top:2.5rem}.footer-row{align-items:flex-start;flex-direction:column}}
+    :root { --ink:#071A17; --surface:#102522; --surface-raised:#17322D; --mint:#83E3B1; --apricot:#FFB56B; --lavender:#B5A8FF; --ivory:#F5F7F1; --mist:#B4C4BD; --line:#28443C; --radius:24px; }
+    * { box-sizing:border-box; } html { scroll-behavior:smooth; } body { background:var(--ink); color:var(--ivory); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; margin:0; }
+    a { color:var(--mint); } a:focus-visible { outline:3px solid var(--apricot); outline-offset:3px; }
+    .shell { margin-inline:auto; width:min(900px,calc(100% - 40px)); }.nav { align-items:center; display:flex; height:88px; justify-content:space-between; }.brand { align-items:center; color:var(--ivory); display:inline-flex; font-size:1.1rem; font-weight:900; gap:.65rem; letter-spacing:-.035em; text-decoration:none; }.mark { background:var(--mint); border-radius:50%; display:inline-block; height:32px; overflow:hidden; position:relative; width:32px; }.mark::before { background:var(--ink); border-radius:50% 60% 50% 60%; content:""; height:16px; left:9px; position:absolute; top:9px; transform:rotate(33deg); width:10px; }.mark::after { background:var(--ivory); border-radius:100%; content:""; height:5px; position:absolute; right:7px; top:6px; transform:rotate(-24deg); width:10px; }.accent { color:var(--mint); }.back { color:var(--mist); font-size:.85rem; font-weight:750; text-decoration:none; }.back:hover { color:var(--ivory); }
+    .page { padding:3.4rem 0 6rem; }.eyebrow { color:var(--mint); font-size:.71rem; font-weight:900; letter-spacing:.13em; text-transform:uppercase; }.title { font-size:clamp(2.75rem,6vw,5rem); letter-spacing:-.065em; line-height:.95; margin:.72rem 0 1rem; }.lead { color:var(--mist); font-size:1.1rem; max-width:58ch; }.date { color:var(--mist); font-size:.86rem; margin-top:1.2rem; }
+    .notice { background:linear-gradient(135deg,rgba(255,181,107,.15),rgba(16,37,34,.88)); border:1px solid rgba(255,181,107,.5); border-radius:var(--radius); margin:2.6rem 0; padding:1.35rem 1.45rem; }.notice strong { color:var(--apricot); display:block; font-size:.9rem; letter-spacing:.04em; text-transform:uppercase; }.notice p { color:var(--ivory); margin:.45rem 0 0; }
+    .toc { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); margin:2rem 0 3.25rem; padding:1.4rem 1.5rem; }.toc h2 { color:var(--ivory); font-size:1rem; margin:0 0 .7rem; }.toc ol { columns:2; gap:2rem; margin:0; padding-left:1.25rem; }.toc li { color:var(--mist); font-size:.9rem; margin:.35rem 0; }.toc a { color:var(--mist); text-decoration:none; }.toc a:hover { color:var(--mint); }
+    article { max-width:760px; } section { border-top:1px solid var(--line); padding:2.15rem 0; } h2 { color:var(--ivory); font-size:1.47rem; letter-spacing:-.035em; line-height:1.13; margin:0 0 .8rem; } h3 { color:var(--ivory); font-size:1rem; margin:1.25rem 0 .35rem; } p,li { color:var(--mist); font-size:.96rem; } p { margin:.7rem 0; } ul { margin:.7rem 0 0; padding-left:1.25rem; } li { margin:.35rem 0; }.callout { background:rgba(181,168,255,.08); border-left:3px solid var(--lavender); border-radius:0 14px 14px 0; color:var(--ivory); font-size:.94rem; margin-top:1rem; padding:1rem 1.1rem; }.callout strong { color:var(--lavender); }.table-wrap { overflow-x:auto; margin:1rem 0; } table { border-collapse:collapse; min-width:640px; width:100%; } th,td { border:1px solid var(--line); padding:.8rem .9rem; text-align:left; vertical-align:top; } th { background:var(--surface-raised); color:var(--ivory); font-size:.82rem; } td { color:var(--mist); font-size:.86rem; }.fine { color:var(--mist); font-size:.81rem; }.contact { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); margin-top:2.2rem; padding:1.5rem; }.footer { border-top:1px solid var(--line); color:var(--mist); font-size:.78rem; padding:2rem 0 3rem; }.footer-row { align-items:center; display:flex; flex-wrap:wrap; gap:.8rem 1.5rem; justify-content:space-between; }.links { display:flex; flex-wrap:wrap; gap:.75rem 1.2rem; }.links a { color:var(--mist); font-weight:750; text-decoration:none; }.links a:hover { color:var(--mint); }
+    @media(max-width:650px){.shell{width:min(100% - 32px,900px)}.nav{height:76px}.page{padding-top:2.5rem}.toc ol{columns:1}.title{max-width:9ch}.footer-row{align-items:flex-start;flex-direction:column}}
+  
+    .policy-links a { color:var(--mist); font-weight:750; text-decoration:none; } .policy-links a:hover { color:var(--mint); }
+    .brand,.back { flex-shrink:0; } .nav { gap:1rem; } .date strong { font-weight:inherit; }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
-  <header class="shell nav"><a class="brand" href="/" aria-label="GutCheck AI home"><span class="mark" aria-hidden="true"></span><span>GutCheck <span class="accent">AI</span></span></a><a class="back" href="/">← Back to GutCheck</a></header>
+  <header class="shell nav"><a class="brand" href="/" aria-label="GutCue home"><span class="mark" aria-hidden="true"></span><span>Gut<span class="accent">Cue</span></span></a><a class="back" href="/">← Back to GutCue</a></header>
   <main class="shell page">
     <p class="eyebrow">Account and data controls</p>
-    <h1 class="title">Delete your GutCheck account</h1>
-    <p class="lead">GutCheck AI, operated by ClearPass Technologies, LLC, lets you permanently delete your account and associated GutCheck app data from inside the app. You may also request deletion by email.</p>
-
-    <div class="notice"><strong>Fastest option</strong><p>In GutCheck, open <strong>Settings</strong>, choose <strong>Delete Account</strong>, and confirm. You must be signed in so GutCheck can verify that you own the account.</p></div>
-
-    <article>
-      <section>
-        <h2>Delete from the app</h2>
-        <ol>
-          <li>Open GutCheck AI on your iPhone or Android device.</li>
-          <li>Sign in to the account you want to delete.</li>
-          <li>Open <strong>Settings</strong>.</li>
-          <li>Under <strong>Account</strong>, select <strong>Delete Account</strong>.</li>
-          <li>Review the warning and confirm permanent deletion.</li>
-        </ol>
-        <p>The authenticated deletion request removes the account that is signed in; it cannot be used to delete another user’s account.</p>
-      </section>
-
-      <section>
-        <h2>Request deletion by email</h2>
-        <p>If you cannot access the app, email <a href="mailto:support@gutcheckai.io?subject=GutCheck%20AI%20account%20deletion%20request">support@gutcheckai.io</a> from the email address associated with your GutCheck account. Use the subject <strong>GutCheck AI account deletion request</strong>. We may ask you to verify account ownership before processing the request.</p>
-        <a class="button" href="mailto:support@gutcheckai.io?subject=GutCheck%20AI%20account%20deletion%20request">Email a deletion request</a>
-      </section>
-
-      <section>
-        <h2>What is deleted</h2>
-        <ul>
-          <li>Your GutCheck authentication account and profile.</li>
-          <li>Your gut logs, check-ins, notes, meals, symptoms, and saved wellness observations.</li>
-          <li>Private photos stored for your GutCheck entries.</li>
-          <li>GutCheck AI consent records and AI-processing job records associated with your account.</li>
-          <li>GutCheck subscription-entitlement records and related entitlement event records maintained by the app.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>What may be retained</h2>
-        <p>Active account data is removed through GutCheck’s deletion process. Limited security, legal, transaction, and backup records may remain for the period reasonably necessary to comply with law, prevent fraud, resolve disputes, enforce agreements, or complete the normal lifecycle of secure backups, as described in the <a href="/privacy">Privacy Policy</a>.</p>
-        <p>Deleting your GutCheck account does not cancel a subscription billed by Apple or Google. Manage or cancel that subscription separately in your App Store or Google Play account.</p>
-      </section>
-
-      <section>
-        <h2>Questions</h2>
-        <div class="card"><p>Email <a href="mailto:support@gutcheckai.io">support@gutcheckai.io</a> with questions about account deletion or privacy. Do not send your password, payment-card information, or private wellness content by email.</p></div>
-      </section>
-    </article>
+    <div id="policy-content">
+      <h1 class="title">Delete your GutCue data</h1>
+<p class="lead"><strong>GutCue: Food &amp; Symptom Log, formerly GutCheck AI</strong>, is operated by <strong>ClearPass Technologies, LLC</strong>. You can request permanent deletion of your GutCue app data in the iPhone app or by email. This is GutCue-specific deletion, not deletion of a shared sign-in identity or your data in our other apps.</p>
+<p class="date">Last updated: <strong>December 6, 2026</strong></p>
+      <article><section id="delete-from-the-app"><h2>Delete from the app</h2><ol>
+<li>Open GutCue on your iPhone and sign in to the account whose GutCue data you want to delete.</li>
+<li>Open <strong>Settings</strong>.</li>
+<li>Choose <strong>Delete GutCue account data</strong> under Account controls.</li>
+<li>Read the warning, including the information about retained records and Apple billing.</li>
+<li>Choose <strong>Delete GutCue data</strong> to confirm permanent deletion.</li>
+<li>If asked to confirm your account, use the same original sign-in method and account, then return to Settings and retry deletion.</li>
+</ol><p>The authenticated request applies to the verified signed-in account, not another user's data. The app reports completion only after the server confirms the scoped workflow finished. If it says <strong>Deletion not completed</strong>, do not assume your data has been deleted; retry or contact support. If it says the data was deleted but sign-out needs retry, follow the sign-out instructions rather than creating another entry.</p><p>For accounts using Sign in with Apple, the implemented workflow is designed to revoke the applicable GutCue authorization through Apple's server-side revocation service before reporting completion. It may require fresh Apple confirmation and account-management registration. This is separate from preserving the shared authentication identity and does not cancel a subscription.</p></section><section id="request-deletion-by-email"><h2>Request deletion by email</h2><p>If you cannot access the app, email <a href="mailto:support@gutcheckai.io">support@gutcheckai.io</a> from the address associated with your account where possible. Use the subject <strong>GutCue data deletion request</strong>. We verify account ownership before acting and may ask for information needed for that verification. Do not send your password, payment-card information, or private wellness content.</p></section><section id="what-the-gutcue-deletion-process-removes"><h2>What the GutCue deletion process removes</h2><p>The dedicated workflow is designed to remove your GutCue journal entries and their saved notes, meals, symptom tags, bowel observations, and other wellness context; your private GutCue photos; your GutCue-specific profile; legacy GutCheck AI permission and processing-job records; and your GutCue product-event records.</p><p>For an applicable Apple sign-in account, the stored GutCue revocation credential is removed after the revocation step and successful scoped cleanup. Deletion is permanent for the removed active GutCue data and cannot be undone through the app.</p><p>Deleting only an individual journal entry is different: the entry is removed, but its stored photo file is deliberately retained because an older entry may reference it. Full GutCue data deletion includes removal of your GutCue private photo storage. Contact support if you need help removing photos without deleting the whole journal.</p></section><section id="what-remains"><h2>What remains</h2><p><strong>Shared authentication identity.</strong> GutCue deletion does not delete the shared authentication identity, including sign-in information used by our other apps. It does not delete your records or sign-ins in those apps. Signing back in later can create a new, empty GutCue profile; it does not restore the deleted journal.</p><p><strong>Identifiable billing and verification records.</strong> We retain minimal account-linked subscription-ownership, entitlement, transaction-verification, and related billing audit/Apple notification records to preserve purchase ownership and verification. These are not anonymous and currently have <strong>no set expiry</strong>. The deletion workflow clears discretionary metadata from existing GutCue entitlement-event records but does not erase the fixed billing ownership and verification identifiers or cancel a still-running subscription.</p><p><strong>Minimal deletion-status record.</strong> A minimal account-control record retains the account identifier and operation/deletion-status timestamps to prevent an incomplete deletion or an old session from silently recreating GutCue data. It contains no journal content and currently has no set expiry.</p><p>Limited security, legal, transaction, and backup records may remain as reasonably necessary to comply with law, prevent fraud, resolve disputes, enforce agreements, or complete the normal lifecycle of secure backups, as described in the <a href="https://gutcheckai.io/privacy">Privacy Policy</a>. We do not promise a specific backup-erasure deadline. Deleting local legacy AI job or permission records does not establish that copies previously processed by an older AI provider have been erased. Copies of journal exports that you saved or shared elsewhere also remain at those destinations.</p></section><section id="deletion-does-not-cancel-apple-billing"><h2>Deletion does not cancel Apple billing</h2><p><strong>Deleting GutCue data, uninstalling the app, or revoking Sign in with Apple authorization does not cancel an Apple subscription.</strong> Open <a href="https://apps.apple.com/account/subscriptions">Apple subscription settings</a> to manage or cancel it separately. The app's deletion warning also offers <strong>Manage Apple subscription</strong>. Apple handles billing and refunds under its own terms and applicable law.</p></section><section id="questions"><h2>Questions</h2><p>Email <a href="mailto:support@gutcheckai.io">support@gutcheckai.io</a> for deletion or privacy help. Do not send passwords, payment-card details, or private wellness content.</p></section></article>
+    </div>
   </main>
-  <footer class="footer"><div class="shell footer-row"><span>© <span id="year"></span> GutCheck AI.</span><div class="links"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a><a href="mailto:support@gutcheckai.io">Support</a></div><span>Wellness tracking, not medical advice.</span></div></footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <footer class="footer"><div id="policy-footer" class="shell footer-row">
+    <p class="policy-links"><a href="https://gutcheckai.io/">Home</a> · <a href="https://gutcheckai.io/privacy">Privacy</a> · <a href="https://gutcheckai.io/terms">Terms</a> · <a href="https://gutcheckai.io/delete-account">Delete account</a></p>
+<p>© ClearPass Technologies, LLC. GutCue, formerly GutCheck AI.</p>
+  </div></footer>
 </body>
 </html>
